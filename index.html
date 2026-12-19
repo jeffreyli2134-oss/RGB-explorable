@@ -12,12 +12,15 @@
 <h1>RGB Lights Explorable</h1>
 <p>Explore the behavior of RGB lights by adjusting the sliders below.</p>
 
+<div class="main-layout">
+    <div class="slider-column">
+
 <p>Red slider:</p>
 <div class="colour-box">
     <div id="redbox" class="small-box"></div>
     <div>
-<input type="range" min="0" max="255" value="120" id="redSlider">
-<p><span id="redValue">120</span></p>
+<input type="range" min="0" max="255" value="120" id="redslider">
+<p><span id="redvalue">120</span></p>
     </div>
 </div>
 
@@ -25,8 +28,8 @@
 <div class="colour-box">
     <div id="greenbox" class="small-box"></div>
     <div>
-<input type="range" min="0" max="255" value="120" id="greenSlider">
-<p><span id="greenValue">120</span></p>
+<input type="range" min="0" max="255" value="120" id="greenslider">
+<p><span id="greenvalue">120</span></p>
     </div>
 </div>
 
@@ -34,9 +37,13 @@
 <div class="colour-box">
     <div id="bluebox" class="small-box"></div>
     <div>
-<input type="range" min="0" max="255" value="120" id="blueSlider">
-<p><span id="blueValue">120</span></p>
+<input type="range" min="0" max="255" value="120" id="blueslider">
+<p><span id="bluevalue">120</span></p>
     </div>
+</div>
+</div>
+
+<div id="mixed-box" class="big-box"></div>
 </div>
 
     <script src="script.js"></script>

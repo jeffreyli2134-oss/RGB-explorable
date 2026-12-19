@@ -1,3 +1,12 @@
+.main-layout {
+
+    display: flex;
+    align-items: center;
+    gap: 36px;
+
+}
+
+
 .colour-box {
 
     display: flex;
@@ -12,4 +21,13 @@
     height: 50px;
     border: 2px solid #333;
     border-radius: 8px;
+}
+
+.big-box {
+
+    width: 220px;
+    height: 220px;
+    border: 2px solid #333;
+    border-radius: 12px;
+    background-color: #fff;
 }
