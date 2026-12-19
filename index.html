@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        RGB lights explorable 
+    </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>RGB Lights Explorable</h1>
+<p>Explore the behavior of RGB lights by adjusting the sliders below.</p>
+
+<p>Red slider:</p>
+<div class="colour-box">
+    <div id="redbox" class="small-box"></div>
+    <div>
+<input type="range" min="0" max="255" value="120" id="redSlider">
+<p><span id="redValue">120</span></p>
+    </div>
+</div>
+
+<p>Green slider:</p>
+<div class="colour-box">
+    <div id="greenbox" class="small-box"></div>
+    <div>
+<input type="range" min="0" max="255" value="120" id="greenSlider">
+<p><span id="greenValue">120</span></p>
+    </div>
+</div>
+
+<p>Blue slider:</p>
+<div class="colour-box">
+    <div id="bluebox" class="small-box"></div>
+    <div>
+<input type="range" min="0" max="255" value="120" id="blueSlider">
+<p><span id="blueValue">120</span></p>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
