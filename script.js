@@ -35,17 +35,31 @@ function generatenewcolour() {
     targetbox.style.backgroundColor = `rgb(${targetRed}, ${targetGreen}, ${targetBlue})`;
 }
 
+
+
 function checkMatch() {
     const reddiff = Math.abs(targetRed - parseInt(redslider.value));
     const greendiff = Math.abs(targetGreen - parseInt(greenslider.value));
     const bluediff = Math.abs(targetBlue - parseInt(blueslider.value));
 
-    if (reddiff < 20 && greendiff < 20 && bluediff < 20) {
-        result.textContent = "Congratulations! You matched the color.";
-    } else {
-        result.textContent = "Try again!";
+let accuracy = ((765 - (reddiff + greendiff + bluediff))/765) * 100;
+        result.textContent = `Congratulations! You matched the color with ${accuracy.toFixed(2)}% accuracy.`;
+        
+        score += accuracy;
+        round++;
+        round <= 5 ? generatenewcolour() : endgame();
+        if (score > highscore) {
+            highscore = score;
+            localStorage.setItem("highscore", highscore);
+        }
     }
+
+    function endgame() {
+    result.textContent = "Game Finished! Your total score is: " + score.toFixed(2) + " out of 500. Your high score is: " + highscore.toFixed(2);
 }
+
+
+
 
 redbox.style.backgroundColor = `rgb(${redslider.value}, 0, 0)`;
 greenbox.style.backgroundColor = `rgb(0, ${greenslider.value}, 0)`;
