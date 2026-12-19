@@ -12,6 +12,35 @@ const bluebox = document.getElementById("bluebox");
 
 const mixedBox = document.getElementById("mixed-box");
 
+const targetbox = document.getElementById("challenge-box");
+const checkmatch = document.getElementById("check-match-btn");
+const result = document.getElementById("challenge-result");
+const newcolour = document.getElementById("new-colour-btn");
+
+
+
+let targetRed = 0;
+let targetGreen = 0;
+let targetBlue = 0;
+
+function generatenewcolour() {
+    targetRed = Math.floor(Math.random() * 256);
+    targetGreen = Math.floor(Math.random() * 256);
+    targetBlue = Math.floor(Math.random() * 256);
+    targetbox.style.backgroundColor = `rgb(${targetRed}, ${targetGreen}, ${targetBlue})`;
+}
+
+function checkMatch() {
+    const reddiff = Math.abs(targetRed - parseInt(redslider.value));
+    const greendiff = Math.abs(targetGreen - parseInt(greenslider.value));
+    const bluediff = Math.abs(targetBlue - parseInt(blueslider.value));
+
+    if (reddiff < 10 && greendiff < 10 && bluediff < 10) {
+        result.textContent = "Congratulations! You matched the color.";
+    } else {
+        result.textContent = "Try again!";
+    }
+}
 
 redbox.style.backgroundColor = `rgb(${redslider.value}, 0, 0)`;
 greenbox.style.backgroundColor = `rgb(0, ${greenslider.value}, 0)`;
@@ -39,5 +68,9 @@ blueslider.addEventListener("input", function (){
     mixedBox.style.backgroundColor = `rgb(${redslider.value}, ${greenslider.value}, ${blueslider.value})`;
 });
 
+checkmatch.addEventListener("click", checkMatch);
+newcolour.addEventListener("click", generatenewcolour);
+
+generatenewcolour();
 
 
