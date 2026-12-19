@@ -31,3 +31,21 @@
     border-radius: 12px;
     background-color: #fff;
 }
+
+.challenge-section {
+
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.main-section {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+}

@@ -23,6 +23,11 @@ let targetRed = 0;
 let targetGreen = 0;
 let targetBlue = 0;
 
+let round = 1;
+let score = 0;
+let highscore = Number(localStorage.getItem("highscore")) || 0;
+
+
 function generatenewcolour() {
     targetRed = Math.floor(Math.random() * 256);
     targetGreen = Math.floor(Math.random() * 256);
@@ -35,7 +40,7 @@ function checkMatch() {
     const greendiff = Math.abs(targetGreen - parseInt(greenslider.value));
     const bluediff = Math.abs(targetBlue - parseInt(blueslider.value));
 
-    if (reddiff < 10 && greendiff < 10 && bluediff < 10) {
+    if (reddiff < 20 && greendiff < 20 && bluediff < 20) {
         result.textContent = "Congratulations! You matched the color.";
     } else {
         result.textContent = "Try again!";
