@@ -1,66 +1,85 @@
 <!DOCTYPE html>
-<html lang="eng">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        RGB lights explorable 
-    </title>
+    <title>RGB Lights Explorable</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
 </head>
-<body>
-<h1>RGB Lights Explorable</h1>
-<p>Explore the behavior of RGB lights by adjusting the sliders below.</p>
-<div class="main-section">
-<div class="main-layout">
-    <div class="slider-column">
+<body class="body">
 
-<p>Red slider:</p>
-<div class="colour-box">
-    <div id="redbox" class="small-box"></div>
-    <div>
-<input type="range" min="0" max="255" value="120" id="redslider">
-<p><span id="redvalue">120</span></p>
-    </div>
-</div>
+    <section class="chapter">
+        <h1>RGB Lights Explorable</h1>
+        <p>Wait, why does Red + Green = Yellow? Paint lied to you in art class! Let's explore how your screen actually mixes colour.</p>
+    </section>
 
-<p>Green slider:</p>
-<div class="colour-box">
-    <div id="greenbox" class="small-box"></div>
-    <div>
-<input type="range" min="0" max="255" value="120" id="greenslider">
-<p><span id="greenvalue">120</span></p>
-    </div>
-</div>
+    <section class="chapter">
+        <h2>Part 1: Mixing Light</h2>
+        <p><!-- Write a short prompt telling the reader what to try with the sliders --></p>
 
-<p>Blue slider:</p>
-<div class="colour-box">
-    <div id="bluebox" class="small-box"></div>
-    <div>
-<input type="range" min="0" max="255" value="120" id="blueslider">
-<p><span id="bluevalue">120</span></p>
-    </div>
-</div>
-</div>
+        <div class="main-layout">
+            <div class="slider-column">
+                <p>Red slider:</p>
+                <div class="colour-box">
+                    <div id="redbox" class="small-box"></div>
+                    <div>
+                        <input type="range" min="0" max="255" value="120" id="redslider">
+                        <p><span id="redvalue">120</span></p>
+                    </div>
+                </div>
 
-<div id="mixed-box" class="big-box"></div>
-</div>
+                <p>Green slider:</p>
+                <div class="colour-box">
+                    <div id="greenbox" class="small-box"></div>
+                    <div>
+                        <input type="range" min="0" max="255" value="120" id="greenslider">
+                        <p><span id="greenvalue">120</span></p>
+                    </div>
+                </div>
 
-<div class="challenge-section">
-    <h2>Match the colour challenge</h2>
+                <p>Blue slider:</p>
+                <div class="colour-box">
+                    <div id="bluebox" class="small-box"></div>
+                    <div>
+                        <input type="range" min="0" max="255" value="120" id="blueslider">
+                        <p><span id="bluevalue">120</span></p>
+                    </div>
+                </div>
+            </div>
 
-    <div id="challenge-box" class="big-box"></div>
+            <div id="mixed-box" class="big-box"></div>
+        </div>
+        <p>Hex code: <span id="hexvalue">#787878</span></p>
 
-    <div class="challenge-controls">
-        <button id="new-colour-btn">New Colour</button>
-        <button id="check-match-btn">Check Match</button>
-    </div>
+        <p><!-- Space for your preset buttons or a short takeaway sentence later --></p>
+    </section>
 
-    <p id="challenge-result">Adjust the sliders to match the target color, then click Check Match.</p>
+    <section class="chapter">
+        <h2>Part 2: How Screens Do It</h2>
+        <p>If you zoomed way into your screen, you wouldn't actually see a singular colour like yellow or purple. Instead, every tiny pixel is made up of 3 different lights: red, green, and blue. When those lights sit right next to each other, your eyes register them as one colour from a normal viewing distance. This is because there are three different types of cone cells in your retinas, each tuned to roughly red, green, or blue light. When you look at a pixel, those cone cells don't see three separate dots—they interpret them as a smudged mixture because of the distance between your eyes and the screen. For example, red and green wavelengths work together to mimic the wavelengths of yellow light, allowing our brains to register the colour yellow.</p>
+        <p>You can't just tell the pixels on your screen to create a colour like "purple"—computers don't think in colour names, only measures of brightness. Each of the three sliders goes from 0 (off / no brightness) to 255 (full brightness). By combining these three levels together, you can create over 16 million different colour combinations just with a simple set of red, green, and blue lights. Try your hand at it and give the sliders a go to see if you can make some of your favourite colours!</p>
+        <p>You've probably seen a string of letters and numbers like #FFFF00 somewhere before. This is known as a hex code, and it is simply a way to write the brightness values of your red, green, and blue lights. It uses a 16-symbol system where the first two characters represent how much red there is, the middle two control the amount of green, and the final two control the amount of blue. For example, #000000 is the hex code for black because all the lights are off.</p>
+    </section>
 
-</div>
-    </div>
+    <section class="chapter">
+        <div class="challenge-section">
+            <h2>Part 3: Match the Colour Challenge</h2>
+            <p><!-- Write 1-2 sentences explaining the 5-round game and how scoring works --></p>
+
+            <div id="challenge-box" class="big-box"></div>
+
+            <div class="challenge-controls">
+                <button id="new-colour-btn">New Colour</button>
+                <button id="check-match-btn">Check Match</button>
+            </div>
+
+            <p id="challenge-result">Adjust the sliders to match the target colour, then click Check Match.</p>
+        </div>
+    </section>
+
     <script src="script.js"></script>
 </body>
-
 </html>
