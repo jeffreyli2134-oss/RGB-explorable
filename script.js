@@ -8,7 +8,7 @@ const blueValue = document.getElementById("bluevalue");
 
 const redbox = document.getElementById("redbox");
 const greenbox = document.getElementById("greenbox");
-const bluebox = document.getElementById("bluebox"); 
+const bluebox = document.getElementById("bluebox");
 
 const mixedBox = document.getElementById("mixed-box");
 
@@ -19,6 +19,23 @@ const newcolour = document.getElementById("new-colour-btn");
 
 const hexCodeDisplay = document.getElementById("hexvalue");
 
+const presetButtons = document.querySelectorAll(".preset-btn");
+const presetNote = document.getElementById("preset-note");
+
+// Part 3 game sliders & boxes
+const gameRedSlider = document.getElementById("game-redslider");
+const gameGreenSlider = document.getElementById("game-greenslider");
+const gameBlueSlider = document.getElementById("game-blueslider");
+
+const gameRedValue = document.getElementById("game-redvalue");
+const gameGreenValue = document.getElementById("game-greenvalue");
+const gameBlueValue = document.getElementById("game-bluevalue");
+
+const gameRedBox = document.getElementById("game-redbox");
+const gameGreenBox = document.getElementById("game-greenbox");
+const gameBlueBox = document.getElementById("game-bluebox");
+const gameMixedBox = document.getElementById("game-mixed-box");
+
 let targetRed = 0;
 let targetGreen = 0;
 let targetBlue = 0;
@@ -26,7 +43,6 @@ let targetBlue = 0;
 let round = 1;
 let score = 0;
 let highscore = Number(localStorage.getItem("highscore")) || 0;
-
 
 function generatenewcolour() {
     targetRed = Math.floor(Math.random() * 256);
@@ -46,10 +62,34 @@ function updateHexCode() {
     hexCodeDisplay.textContent = `#${r}${g}${b}`;
 }
 
+function updateMixerDisplay() {
+    redValue.textContent = redslider.value;
+    greenValue.textContent = greenslider.value;
+    blueValue.textContent = blueslider.value;
+
+    redbox.style.backgroundColor = `rgb(${redslider.value}, 0, 0)`;
+    greenbox.style.backgroundColor = `rgb(0, ${greenslider.value}, 0)`;
+    bluebox.style.backgroundColor = `rgb(0, 0, ${blueslider.value})`;
+    mixedBox.style.backgroundColor = `rgb(${redslider.value}, ${greenslider.value}, ${blueslider.value})`;
+
+    updateHexCode();
+}
+
+function updateGameMixer() {
+    gameRedValue.textContent = gameRedSlider.value;
+    gameGreenValue.textContent = gameGreenSlider.value;
+    gameBlueValue.textContent = gameBlueSlider.value;
+
+    gameRedBox.style.backgroundColor = `rgb(${gameRedSlider.value}, 0, 0)`;
+    gameGreenBox.style.backgroundColor = `rgb(0, ${gameGreenSlider.value}, 0)`;
+    gameBlueBox.style.backgroundColor = `rgb(0, 0, ${gameBlueSlider.value})`;
+    gameMixedBox.style.backgroundColor = `rgb(${gameRedSlider.value}, ${gameGreenSlider.value}, ${gameBlueSlider.value})`;
+}
+
 function checkMatch() {
-    const reddiff = Math.abs(targetRed - parseInt(redslider.value));
-    const greendiff = Math.abs(targetGreen - parseInt(greenslider.value));
-    const bluediff = Math.abs(targetBlue - parseInt(blueslider.value));
+    const reddiff = Math.abs(targetRed - parseInt(gameRedSlider.value));
+    const greendiff = Math.abs(targetGreen - parseInt(gameGreenSlider.value));
+    const bluediff = Math.abs(targetBlue - parseInt(gameBlueSlider.value));
 
     let accuracy = ((765 - (reddiff + greendiff + bluediff)) / 765) * 100;
     result.textContent = `Congratulations! You matched the colour with ${accuracy.toFixed(2)}% accuracy.`;
@@ -74,38 +114,28 @@ function endgame() {
     score = 0;
 }
 
-redbox.style.backgroundColor = `rgb(${redslider.value}, 0, 0)`;
-greenbox.style.backgroundColor = `rgb(0, ${greenslider.value}, 0)`;
-bluebox.style.backgroundColor = `rgb(0, 0, ${blueslider.value})`;
-mixedBox.style.backgroundColor = `rgb(${redslider.value}, ${greenslider.value}, ${blueslider.value})`;
+presetButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        redslider.value = button.dataset.r;
+        greenslider.value = button.dataset.g;
+        blueslider.value = button.dataset.b;
 
-
-redslider.addEventListener("input", function () {
-    redValue.textContent = redslider.value;
-    redbox.style.backgroundColor = `rgb(${redslider.value}, 0, 0)`;
-    mixedBox.style.backgroundColor = `rgb(${redslider.value}, ${greenslider.value}, ${blueslider.value})`;
-    updateHexCode();
-
+        updateMixerDisplay();
+        presetNote.textContent = button.dataset.note;
+    });
 });
 
-greenslider.addEventListener("input", function (){
-    greenValue.textContent = greenslider.value;
-    greenbox.style.backgroundColor = `rgb(0, ${greenslider.value}, 0)`;
-    mixedBox.style.backgroundColor = `rgb(${redslider.value}, ${greenslider.value}, ${blueslider.value})`;
-    updateHexCode();
-});
+redslider.addEventListener("input", updateMixerDisplay);
+greenslider.addEventListener("input", updateMixerDisplay);
+blueslider.addEventListener("input", updateMixerDisplay);
 
-blueslider.addEventListener("input", function (){
-    bluebox.style.backgroundColor = `rgb(0, 0, ${blueslider.value})`;
-    blueValue.textContent = blueslider.value;
-    mixedBox.style.backgroundColor = `rgb(${redslider.value}, ${greenslider.value}, ${blueslider.value})`;
-    updateHexCode();
-});
+gameRedSlider.addEventListener("input", updateGameMixer);
+gameGreenSlider.addEventListener("input", updateGameMixer);
+gameBlueSlider.addEventListener("input", updateGameMixer);
 
 checkmatch.addEventListener("click", checkMatch);
 newcolour.addEventListener("click", generatenewcolour);
 
+updateMixerDisplay();
+updateGameMixer();
 generatenewcolour();
-updateHexCode();
-
-

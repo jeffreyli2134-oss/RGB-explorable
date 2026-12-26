@@ -19,7 +19,7 @@
 
     width: 50px;
     height: 50px;
-    border: 2px solid #333;
+    border: 2px solid #ffffff;
     border-radius: 8px;
 }
 
@@ -29,7 +29,7 @@
     height: 220px;
     border: 2px solid #333;
     border-radius: 12px;
-    background-color: #fff;
+    background-color: #ffffff;
 }
 
 .challenge-section {
@@ -49,7 +49,7 @@
     align-items: flex-start;
     gap: 40px;
     width: 100%;
-    background-color: #eb9e41; 
+    background-color: #111827; 
 
 }
 
@@ -59,7 +59,7 @@
     margin: 0;
     padding: 8rem;
     box-sizing: border-box;
-    background-color: #eb9e41;
+    background-color: #111827;
 }
 
 .chapter {
@@ -74,4 +74,41 @@
 
 .chapter h2 {
     margin-top: 0;
+}
+
+.preset-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.preset-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f4f5f7;
+    color: #222;
+    border: 2px solid #ddd;
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.preset-btn:hover {
+    background-color: #e9ebee;
+}
+
+.swatch-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #333;
+    display: inline-block;
+}
+
+body {
+    color: #1F2937
+    
 }
